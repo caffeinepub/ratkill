@@ -1,0 +1,198 @@
+{
+  "kind": "build_request",
+  "title": "Create Amazon affiliate link tracker and analytics dashboard",
+  "projectName": "RatKill",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model to store Amazon affiliate links with fields for product name, ASIN (Amazon Standard Identification Number), affiliate link URL, category, and creation timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Affiliate links can be stored with all required fields",
+        "Each link has a unique identifier",
+        "Links can be retrieved by ID or listed in bulk"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend functions to add new affiliate links, retrieve all links, update existing links, and delete links",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can add affiliate links with complete information",
+        "Users can view all stored affiliate links",
+        "Users can edit affiliate link details",
+        "Users can remove affiliate links from the system"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a backend data model to track click events for each affiliate link, including timestamp, user agent, and referrer information",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each click event is associated with a specific affiliate link",
+        "Click timestamp is automatically recorded",
+        "Click data can be queried by link ID and date range"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement backend analytics functions to calculate total clicks per link, clicks over time periods, and top-performing links by click count",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System can return total click count for any affiliate link",
+        "Analytics can be filtered by date range",
+        "Links can be ranked by performance metrics"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a frontend dashboard displaying all affiliate links in a table format with columns for product name, ASIN, category, total clicks, and action buttons for edit and delete",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows all affiliate links in an organized table",
+        "Each link displays key information at a glance",
+        "Users can interact with edit and delete buttons",
+        "Table is responsive and scrollable"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a frontend form to add new affiliate links with input fields for product name, ASIN, affiliate URL, and category selection",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Form validates all required fields before submission",
+        "ASIN format is validated",
+        "URL format is validated",
+        "Success feedback is shown after adding a link",
+        "Form clears after successful submission"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement a frontend analytics view showing click statistics with charts displaying clicks over time, top-performing products, and total click counts",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Analytics view displays visual charts for click data",
+        "Users can filter analytics by date range",
+        "Top-performing links are clearly highlighted",
+        "Charts update in real-time when data changes"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create a frontend click tracking mechanism that records a click event when a user clicks on an affiliate link before redirecting them to Amazon",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "For amazon affiliated program"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicks are tracked before redirect happens",
+        "Tracking does not significantly delay the redirect",
+        "User is seamlessly redirected to the Amazon affiliate link",
+        "Failed tracking does not prevent the redirect"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design a creative visual theme with a modern, professional style using warm earth tones (burnt orange, forest green, cream) with clean sans-serif typography and card-based layouts that convey trustworthiness and efficiency for affiliate marketing",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette is consistently applied throughout the application",
+        "Typography hierarchy is clear and professional",
+        "Layout uses card-based components effectively",
+        "Design feels cohesive and purpose-built for affiliate management"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use single-actor Motoko backend architecture",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query",
+    "Cannot integrate with external Amazon API or real-time Amazon data",
+    "Cannot send external HTTP requests from backend",
+    "Must work entirely within Internet Computer infrastructure"
+  ],
+  "nonGoals": [
+    "Automated commission tracking from Amazon",
+    "Real-time product price updates from Amazon",
+    "Integration with Amazon API for product data",
+    "Multi-user authentication or user accounts",
+    "Email notifications for click events",
+    "A/B testing of affiliate links",
+    "Conversion tracking beyond clicks"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Modern dashboard hero banner with abstract network visualization representing affiliate marketing connections in warm earth tones (hero-banner.dim_1200x400.png)",
+      "Simple icon representing click tracking with a cursor and link chain symbol (click-icon.dim_64x64.png)",
+      "Analytics chart illustration showing upward trending data in burnt orange and forest green (analytics-graphic.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

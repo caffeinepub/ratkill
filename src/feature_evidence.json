@@ -1,0 +1,105 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-frontend-dashboard-displaying-all-affiliate-links-in-a-table-format-with-columns-for-product-name-asin-category-total-clicks-and-action-buttons-for-edit-and-delete",
+      "featureTitle": "Build a frontend dashboard displaying all affiliate links in a table format with columns for product name, ASIN, category, total clicks, and action buttons for edit and delete",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AffiliateLinksTable.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-frontend-form-to-add-new-affiliate-links-with-input-fields-for-product-name-asin-affiliate-url-and-category-selection",
+      "featureTitle": "Create a frontend form to add new affiliate links with input fields for product name, ASIN, affiliate URL, and category selection",
+      "files": [
+        "frontend/src/components/AddAffiliateLinkForm.tsx",
+        "frontend/src/pages/Dashboard.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-frontend-analytics-view-showing-click-statistics-with-charts-displaying-clicks-over-time-top-performing-products-and-total-click-counts",
+      "featureTitle": "Implement a frontend analytics view showing click statistics with charts displaying clicks over time, top-performing products, and total click counts",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ClicksChart.tsx",
+        "frontend/src/components/TopPerformersCard.tsx",
+        "frontend/src/pages/Analytics.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-frontend-click-tracking-mechanism-that-records-a-click-event-when-a-user-clicks-on-an-affiliate-link-before-redirecting-them-to-amazon",
+      "featureTitle": "Create a frontend click tracking mechanism that records a click event when a user clicks on an affiliate link before redirecting them to Amazon",
+      "files": [
+        "frontend/src/components/AffiliateLinksTable.tsx",
+        "frontend/src/components/TrackedLink.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-creative-visual-theme-with-a-modern-professional-style-using-warm-earth-tones-burnt-orange-forest-green-cream-with-clean-sans-serif-typography-and-card-based-layouts-that-convey-trustworthiness-and-efficiency-for-affiliate-marketing",
+      "featureTitle": "Design a creative visual theme with a modern, professional style using warm earth tones (burnt orange, forest green, cream) with clean sans-serif typography and card-based layouts that convey trustworthiness and efficiency for affiliate marketing",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Amazon Affiliate Link Tracker - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-5",
+      "summary": "Build dashboard displaying affiliate links table with product details and action buttons",
+      "acceptanceCriteria": [
+        "Dashboard shows all affiliate links in an organized table",
+        "Each link displays key information at a glance",
+        "Users can interact with edit and delete buttons",
+        "Table is responsive and scrollable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "create",
+          "description": "Create main dashboard page component that fetches all affiliate links using React Query and the getAllLinks backend method. Display links in a responsive table with columns for product name, ASIN, category, total clicks (fetched via getTotalClicks), and action buttons. Use shadcn/ui Table components for structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AffiliateLinksTable.tsx",
+          "operation": "create",
+          "description": "Create reusable table component to display affiliate link data. Include columns for product name, ASIN, category, total clicks, and action buttons (edit, delete). Use shadcn/ui Table, Button components. Implement delete confirmation dialog using shadcn/ui AlertDialog. Handle row actions via callback props."
+        },
+        {
+          "path": "frontend/src/hooks/useAffiliateLinks.ts",
+          "operation": "create",
+          "description": "Create React Query hook to fetch all affiliate links using the getAllLinks backend method. Handle loading, error states, and cache invalidation. Export useAffiliateLinks hook for use across dashboard components."
+        },
+        {
+          "path": "frontend/src/hooks/useDeleteAffiliateLink.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook to delete affiliate links using the deleteAffiliateLink backend method. Handle optimistic updates and cache invalidation. Show success/error feedback using toast notifications."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Dashboard page at root path '/'. Wire Dashboard component into the router configuration. Ensure navigation is accessible from app layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create form to add new affiliate links with validation",
+      "acceptanceCriteria": [
+        "Form validates all required fields before submission",
+        "ASIN format is validated",
+        "URL format is validated",
+        "Success feedback is shown after adding a link",
+        "Form clears after successful submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AddAffiliateLinkForm.tsx",
+          "operation": "create",
+          "description": "Create form component with input fields for product name, ASIN, affiliate URL, and category. Use shadcn/ui Form, Input, Select components. Implement validation using react-hook-form: required fields, ASIN format (alphanumeric 10 characters), URL format (valid URL starting with https). Submit data using addAffiliateLink backend method. Show success toast and clear form on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useAddAffiliateLink.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook to add new affiliate links using the addAffiliateLink backend method. Handle form submission, optimistic updates, and cache invalidation. Return mutation function and loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/Dashboard.tsx",
+          "operation": "modify",
+          "description": "Add AddAffiliateLinkForm component to dashboard page. Position form above the affiliate links table. Use shadcn/ui Card component to wrap the form for visual separation. Include a collapsible section or modal trigger button for the form."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement analytics view with charts for click statistics and performance data",
+      "acceptanceCriteria": [
+        "Analytics view displays visual charts for click data",
+        "Users can filter analytics by date range",
+        "Top-performing links are clearly highlighted",
+        "Charts update in real-time when data changes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Analytics.tsx",
+          "operation": "create",
+          "description": "Create analytics page component that displays click statistics using charts. Fetch affiliate links and total clicks for each using getAllLinks and getTotalClicks backend methods. Display top-performing links ranked by click count. Use recharts library for bar/line charts. Include date range filter UI (future enhancement placeholder). Use the generated analytics-graphic.dim_256x256.png from frontend/public/assets/generated/analytics-graphic.dim_256x256.png as a decorative element in the header section."
+        },
+        {
+          "path": "frontend/src/components/ClicksChart.tsx",
+          "operation": "create",
+          "description": "Create reusable chart component using recharts to visualize click data. Accept data prop containing link names and click counts. Render a bar chart with burnt orange bars and forest green accents matching the design theme. Make chart responsive and accessible."
+        },
+        {
+          "path": "frontend/src/components/TopPerformersCard.tsx",
+          "operation": "create",
+          "description": "Create card component to display top-performing affiliate links ranked by click count. Use shadcn/ui Card component. Show product name, category, and click count for top 5 links. Style with theme colors."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Analytics page at '/analytics'. Wire Analytics component into the router configuration. Add navigation link to Analytics in the app layout or navigation menu."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Create click tracking mechanism that records clicks before redirecting to Amazon",
+      "acceptanceCriteria": [
+        "Clicks are tracked before redirect happens",
+        "Tracking does not significantly delay the redirect",
+        "User is seamlessly redirected to the Amazon affiliate link",
+        "Failed tracking does not prevent the redirect"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TrackedLink.tsx",
+          "operation": "create",
+          "description": "Create wrapper component for affiliate links that tracks clicks before redirect. On click, call trackClick backend method with linkId, userAgent (from navigator.userAgent), and referrer (from document.referrer). Use async/await with timeout to ensure redirect happens even if tracking fails. After tracking (or timeout), redirect user to the affiliate URL using window.location.href. Render as a styled anchor element with theme colors."
+        },
+        {
+          "path": "frontend/src/hooks/useTrackClick.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook to track clicks using the trackClick backend method. Handle click event data submission. Implement fire-and-forget pattern with timeout fallback to ensure tracking doesn't block user experience."
+        },
+        {
+          "path": "frontend/src/components/AffiliateLinksTable.tsx",
+          "operation": "modify",
+          "description": "Update table to render affiliate link URLs using the TrackedLink component instead of plain links. Pass linkId and url props to TrackedLink for each affiliate link row. Ensure click tracking is integrated seamlessly into the table UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Design visual theme with warm earth tones, modern typography, and card-based layouts",
+      "acceptanceCriteria": [
+        "Color palette is consistently applied throughout the application",
+        "Typography hierarchy is clear and professional",
+        "Layout uses card-based components effectively",
+        "Design feels cohesive and purpose-built for affiliate management"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement the creative visual theme. Define CSS custom properties for warm earth tones: burnt orange (#D2691E or similar), forest green (#228B22 or similar), and cream (#FFFDD0 or similar). Set default sans-serif font stack. Apply theme colors to body, headings, links, and interactive elements. Ensure proper contrast ratios for accessibility."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration to include custom theme colors. Add burnt-orange, forest-green, and cream to the color palette. Configure default font family to use clean sans-serif stack. Ensure theme colors are available as Tailwind utility classes throughout the application."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component that wraps all pages with consistent header, navigation, and footer. Use card-based design with shadcn/ui Card components. Apply theme colors to header and navigation elements. Include the generated hero-banner.dim_1200x400.png from frontend/public/assets/generated/hero-banner.dim_1200x400.png as a hero banner on the dashboard landing area. Include the generated click-icon.dim_64x64.png from frontend/public/assets/generated/click-icon.dim_64x64.png as a decorative icon in the navigation or header. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to apply consistent theme and structure across all pages. Ensure Layout provides navigation between Dashboard and Analytics pages."
+        }
+      ]
+    }
+  ]
+}

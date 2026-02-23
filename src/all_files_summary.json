@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor defining AffiliateLink and ClickEvent types with CRUD operations for affiliate links and click tracking functionality using Map and List data structures.",
+  "feature_evidence.json": "Feature evidence report documenting five implemented features including dashboard table, add link form, analytics view, click tracking mechanism, and visual theme design with associated files and test IDs.",
+  "frontend-file-summaries.txt": "JSON object containing one-line summaries of all frontend TypeScript/TSX files describing their purpose and functionality.",
+  "frontend/index.css": "Tailwind CSS configuration with custom OKLCH color variables for light and dark themes using warm earth tones (burnt orange, forest green, cream) for the affiliate marketing dashboard.",
+  "frontend/index.html": "HTML entry point for the RatKill application with root div and module script reference to main.tsx.",
+  "frontend/src/App.tsx": "Root React component configuring TanStack Router with Dashboard and Analytics routes, QueryClient provider, ThemeProvider, and Toaster wrapped in Layout component.",
+  "frontend/src/components/AddAffiliateLinkForm.tsx": "Form component using react-hook-form for adding affiliate links with validation for product name, ASIN format (10 alphanumeric), URL format (https), and category selection from predefined list.",
+  "frontend/src/components/AffiliateLinksTable.tsx": "Table component displaying affiliate links with product details, ASIN badges, click counts, tracked links, and delete functionality with confirmation dialog using shadcn/ui components.",
+  "frontend/src/components/ClicksChart.tsx": "Recharts bar chart component visualizing click performance across affiliate links with custom tooltip showing real-time click data fetched via useTotalClicks hook.",
+  "frontend/src/components/Layout.tsx": "Main layout component with sticky header containing app branding and navigation (Dashboard/Analytics), plus a footer with copyright and caffeine.ai attribution link.",
+  "frontend/src/components/TopPerformersCard.tsx": "Displays a card showing the top 5 performing affiliate links ranked by click count, with each item showing product name, category badge, and total clicks.",
+  "frontend/src/components/TrackedLink.tsx": "A clickable link component that tracks clicks via mutation (with timeout fallback) before redirecting to the affiliate URL, capturing user agent and referrer data.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and manages the backend actor with Internet Identity authentication, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context provider and hook for Internet Identity authentication, managing login/logout state and identity persistence with AuthClient integration.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations: fetching affiliate links, adding/deleting links, tracking clicks, and getting click totals.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom OKLCH color variables defining a warm earth-tone palette (burnt orange, forest green) for both light and dark modes.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, then renders the App component.",
+  "frontend/src/pages/Analytics.tsx": "Analytics dashboard page displaying click performance charts, top performers card, and performance insights with loading skeletons.",
+  "frontend/src/pages/Dashboard.tsx": "Main dashboard page with hero banner, collapsible add link form, and affiliate links table showing total links count and management interface.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration file defining a custom design system with OKLCH color variables, Inter font family, extended theme tokens for borders/shadows/animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Project state file for RatKill, an Amazon affiliate tracking app, documenting completed frontend features (dashboard, forms, analytics, click tracking) and pending backend features (data models, CRUD operations, analytics functions) with requirement mappings."
+}

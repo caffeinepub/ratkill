@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, theme provider, and toast notifications, routing between Dashboard and Analytics pages wrapped in Layout component.",
+  "frontend/src/components/Layout.tsx": "Application layout component with sticky header navigation, logo, route links, and footer with caffeine.ai attribution.",
+  "frontend/src/pages/Dashboard.tsx": "Dashboard page displaying hero banner with stats, collapsible add link form, and affiliate links table with loading states.",
+  "frontend/src/pages/Analytics.tsx": "Analytics page showing click performance chart, top performers card, and analytics graphic with responsive grid layout.",
+  "frontend/src/components/AddAffiliateLinkForm.tsx": "Form component for adding new affiliate links with validation for product name, ASIN format, URL format, and category selection using react-hook-form.",
+  "frontend/src/components/AffiliateLinksTable.tsx": "Table component displaying all affiliate links with product details, click counts, tracked links, and delete functionality with confirmation dialog.",
+  "frontend/src/components/TrackedLink.tsx": "Click tracking wrapper component that records click events before redirecting users to Amazon affiliate URLs with timeout fallback.",
+  "frontend/src/components/ClicksChart.tsx": "Bar chart component using Recharts to visualize click performance across affiliate links with custom tooltips showing real-time click data.",
+  "frontend/src/components/TopPerformersCard.tsx": "Card component displaying top 5 performing affiliate links ranked by click count with badges and visual ranking indicators.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including fetching links, adding/deleting links, tracking clicks, and getting click totals with proper cache invalidation.",
+  "frontend/src/index.css": "Global styles with warm earth-toned OKLCH color system featuring burnt orange, forest green, and cream palette for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with custom warm earth tone colors, Inter font family, custom shadows, and design tokens."
+}
